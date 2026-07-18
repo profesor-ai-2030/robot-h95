@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot H·95 · Análisis Definitivo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comfortaa', cursive, sans-serif;
+        }
+
+        :root {
+            --bg-primary: #0b0e1a;
+            --bg-secondary: #1a1f2f;
+            --bg-card: #141b2b;
+            --bg-input: #12192b;
+            --text-primary: #ecf3ff;
+            --text-secondary: #c8d8ff;
+            --text-muted: #7f93c9;
+            --border-color: #2f3b57;
+            --accent: #3b5bdb;
+            --accent-glow: #3b5bdb55;
+            --success: #1e8b5c;
+            --danger: #8b1a1a;
+            --warning: #b8860b;
+            --robot-glow: #6d8cff;
+        }
+
+        body {
+            background: linear-gradient(145deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            min-height: 100vh;
+            padding: 16px;
+            transition: background 0.5s;
+        }
+
+        body.light-mode {
+            --bg-primary: #e8edf5;
+            --bg-secondary: #d5dce8;
+            --bg-card: #f0f4fc;
+            --bg-input: #e4eaf5;
+            --text-primary: #1a1f2f;
+            --text-secondary: #2a3451;
+            --text-muted: #4a5a7a;
+            --border-color: #b0c0d8;
+            --bg-card: #eef3fa;
+        }
+
+        .app-container {
+            max-width: 1500px;
+            margin: 0 auto;
+            background: rgba(22, 28, 46, 0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            padding: 24px 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: background 0.5s;
+        }
+
+        body.light-mode .app-container {
+            background: rgba(240, 244, 252, 0.92);
+            border-color: rgba(0, 0, 0, 0.08);
+        }
+
+        .robot-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        /* ===== NUEVO ICONO DE ROBOT MEJORADO ===== */
+        .robot-icon {
+            background: linear-gradient(145deg, #1a2340, #0f1528);
+            border-radius: 80px;
+            padding: 6px 16px 6px 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 0 0 2px #2f3b57, 0 0 30px rgba(109, 140, 255, 0.15), inset 0 0 20px rgba(109, 140, 255, 0.05);
+            border: 1px solid rgba(109, 140, 255, 0.2);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .robot-icon:hover {
+            box-shadow: 0 0 0 2px #4a6aff, 0 0 40px rgba(109, 140, 255, 0.3), inset 0 0 30px rgba(109, 140, 255, 0.1);
+            transform: scale(1.02);
+        }
+
+        /* SVG Robot */
+        .robot-svg {
+            width: 40px;
+            height: 40px;
+            filter: drop-shadow(0 0 8px rgba(109, 140, 255, 0.3));
+            transition: all 0.3s ease;
+        }
+
+        .robot-icon:hover .robot-svg {
+            filter: drop-shadow(0 0 16px rgba(109, 140, 255, 0.6));
+        }
+
+        /* Animación de los ojos */
+        .eye-left,
+        .eye-right {
+            animation: eye-blink 3s infinite;
+        }
+
+        @keyframes eye-blink {
+
+            0%,
+            45%,
+            55%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        /* Antena parpadeante */
+        .antenna-ball {
+            animation: antenna-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes antenna-pulse {
+
+            0%,
+            100% {
+                fill: #6d8cff;
+                opacity: 0.6;
+            }
+
+            50% {
+                fill: #00d4b0;
+                opacity: 1;
+            }
+        }
+
+        /* Resplandor de la pantalla */
+        .screen-glow {
+            animation: screen-glow 3s ease-in-out infinite;
+        }
+
+        @keyframes screen-glow {
+
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Badge H·95 */
+        .robot-icon .badge {
+            background: linear-gradient(135deg, #00d4b0, #00b894);
+            color: #0a0e1a;
+            font-weight: 700;
+            font-size: 0.7rem;
+            padding: 3px 14px;
+            border-radius: 40px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            box-shadow: 0 0 20px rgba(0, 212, 176, 0.3);
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(0, 212, 176, 0.3);
+        }
+
+        /* Anillo de luz alrededor del robot */
+        .robot-icon::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 80px;
+            background: linear-gradient(135deg, #6d8cff, #00d4b0, #6d8cff);
+            background-size: 300% 300%;
+            opacity: 0.3;
+            z-index: -1;
+            animation: border-rotate 4s linear infinite;
+        }
+
+        @keyframes border-rotate {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Efecto de partículas (con CSS) */
+        .robot-icon::after {
+            content: '✦ ✧ ✦';
+            position: absolute;
+            top: -18px;
+            right: -10px;
+            font-size: 8px;
+            color: #6d8cff;
+            opacity: 0.4;
+            letter-spacing: 4px;
+            animation: particles-float 3s ease-in-out infinite;
+        }
+
+        @keyframes particles-float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.3;
+            }
+
+            50% {
+                transform: translateY(-6px) rotate(10deg);
+                opacity: 0.6;
+            }
+        }
+
+        /* ===== FIN NUEVO ICONO ===== */
+
+        .title-group h1 {
+            font-weight: 600;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .title-group h1 small {
+            font-weight: 300;
+            font-size: 0.8rem;
+            color: #8d9fd0;
+            background: #232b3f;
+            padding: 2px 14px;
+            border-radius: 40px;
+        }
+
+        .subhead {
+            color: #a0b4e0;
+            font-weight: 300;
+            font-size: 0.8rem;
+            margin-top: 2px;
+            border-left: 3px solid #00d4b0;
+            padding-left: 12px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 12px 0;
+        }
+
+        .grid-3col {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            margin: 12px 0;
+        }
+
+        .grid-4col {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 14px;
+            margin: 12px 0;
+        }
+
+        @media (max-width: 1024px) {
+
+            .grid-2col,
+            .grid-3col,
+            .grid-4col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 16px 18px;
+            border: 1px solid var(--border-color);
+            box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: background 0.3s;
+        }
+
+        .card h3 {
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card h3 .badge-count {
+            background: #2a3451;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            color: #8d9fd0;
+        }
+
+        .input-area {
+            min-width: 200px;
+        }
+
+        .file-upload {
+            background: var(--bg-input);
+            border-radius: 32px;
+            padding: 14px 16px;
+            border: 2px dashed var(--border-color);
+            transition: 0.2s;
+            margin-bottom: 12px;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .file-upload:hover {
+            border-color: #6d8cff;
+            background: #1b243b;
+        }
+
+        .file-upload.dragover {
+            border-color: #6d8cff;
+            background: #1b243b;
+        }
+
+        .file-upload label {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            color: #b0c6f0;
+            font-weight: 300;
+            cursor: pointer;
+        }
+
+        .file-upload label span {
+            font-size: 1.8rem;
+        }
+
+        .file-upload input {
+            display: none;
+        }
+
+        .file-info {
+            color: #9bb2f0;
+            font-size: 0.75rem;
+            background: #1a2338;
+            padding: 4px 12px;
+            border-radius: 60px;
+            margin-top: 4px;
+            display: inline-block;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 8px 0;
+        }
+
+        .btn {
+            background: #28314b;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #d5e2ff;
+            font-size: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: 0.25s;
+            flex: 1 0 auto;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            border: 1px solid #3d4b70;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            border-color: #5f7eff;
+            color: white;
+            box-shadow: 0 0 16px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            background: #4f6df5;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: #2a3451;
+        }
+
+        .btn-secondary:hover {
+            background: #3c4a70;
+        }
+
+        .btn-success {
+            background: var(--success);
+            border-color: #2abf7e;
+        }
+
+        .btn-success:hover {
+            background: #26a06b;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            border-color: #daa520;
+        }
+
+        .btn-warning:hover {
+            background: #d4a017;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            border-color: #cc3333;
+        }
+
+        .btn-danger:hover {
+            background: #a82222;
+        }
+
+        .btn-sm {
+            padding: 4px 12px;
+            font-size: 0.65rem;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 3px 0;
+            border-bottom: 1px solid rgba(31, 40, 64, 0.5);
+            color: var(--text-secondary);
+            font-weight: 300;
+            font-size: 0.8rem;
+        }
+
+        .stat-item .label {
+            color: var(--text-muted);
+        }
+
+        .stat-item .value {
+            font-weight: 600;
+            color: #b3e6ff;
+        }
+
+        .stat-item .value.highlight {
+            color: #ffd966;
+        }
+
+        .stat-item .value.outlier {
+            color: #ff6b6b;
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 160px;
+            position: relative;
+            background: #0c1220;
+            border-radius: 14px;
+            padding: 6px;
+        }
+
+        .chart-container canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        .chart-container-large {
+            height: 200px;
+        }
+
+        .thought-container {
+            background: #0c1220;
+            border-radius: 28px;
+            padding: 16px 20px;
+            border-left: 6px solid #00d4b0;
+            box-shadow: inset 0 0 30px #00000066;
+            margin: 12px 0;
+        }
+
+        .thought-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #7d95d0;
+            font-weight: 300;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .thought-label .pulse {
+            width: 8px;
+            height: 8px;
+            background: #00d4b0;
+            border-radius: 50%;
+            animation: pulse-blink 1.5s infinite;
+        }
+
+        @keyframes pulse-blink {
+            0% {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+                background: #6dffd0;
+            }
+
+            100% {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+        }
+
+        .thought-text {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            font-weight: 300;
+            min-height: 40px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .freq-table {
+            width: 100%;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            border-collapse: collapse;
+        }
+
+        .freq-table th {
+            text-align: left;
+            color: var(--text-muted);
+            font-weight: 400;
+            padding: 3px 5px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .freq-table td {
+            padding: 2px 5px;
+            border-bottom: 1px solid rgba(31, 40, 64, 0.3);
+        }
+
+        .freq-table tr:hover {
+            background: rgba(26, 35, 56, 0.5);
+        }
+
+        .freq-table tr.outlier-row {
+            background: rgba(139, 26, 26, 0.25);
+        }
+
+        .status-message {
+            color: #ffb347;
+            font-size: 0.7rem;
+            margin-top: 4px;
+            padding: 3px 10px;
+            background: #1a1f2f;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .footer {
+            margin-top: 20px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: #5b6f9a;
+            font-size: 0.7rem;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+        }
+
+        .footer .copy {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 20px;
+        }
+
+        .confidence-bar {
+            width: 100%;
+            height: 4px;
+            background: #1f2840;
+            border-radius: 4px;
+            margin-top: 6px;
+            overflow: hidden;
+        }
+
+        .confidence-bar .fill {
+            height: 100%;
+            width: 95%;
+            background: linear-gradient(90deg, #00d4b0, #6dffd0);
+            border-radius: 4px;
+            animation: confidence-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes confidence-pulse {
+
+            0%,
+            100% {
+                opacity: 0.8;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .scrollable-table {
+            max-height: 140px;
+            overflow-y: auto;
+        }
+
+        .scrollable-table::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .scrollable-table::-webkit-scrollbar-track {
+            background: #1a2338;
+            border-radius: 4px;
+        }
+
+        .scrollable-table::-webkit-scrollbar-thumb {
+            background: #3d4b70;
+            border-radius: 4px;
+        }
+
+        .outlier-tag {
+            background: #8b1a1a55;
+            color: #ff6b6b;
+            padding: 1px 8px;
+            border-radius: 12px;
+            font-size: 0.65rem;
+            border: 1px solid #8b1a1a;
+        }
+
+        .theme-toggle {
+            background: #2a3451;
+            border: 1px solid #3d4b70;
+            border-radius: 60px;
+            padding: 6px 14px;
+            color: #d5e2ff;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background: #3c4a70;
+        }
+
+        .prediction-line {
+            stroke: #ff6b6b;
+            stroke-width: 2;
+            stroke-dasharray: 6, 4;
+        }
+
+        .regression-info {
+            background: #0c1220;
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-top: 8px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .tab-container {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 4px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .tab-btn:hover {
+            background: #3c4a70;
+        }
+
+        @media (max-width: 680px) {
+            .app-container {
+                padding: 12px;
+            }
+
+            .title-group h1 {
+                font-size: 1.1rem;
+            }
+
+            .robot-svg {
+                width: 32px;
+                height: 32px;
+            }
+
+            .robot-icon {
+                padding: 4px 12px 4px 8px;
+            }
+
+            .grid-2col,
+            .grid-3col,
+            .grid-4col {
+                grid-template-columns: 1fr;
+            }
+
+            .header-actions {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .robot-icon::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="robot-header">
+            <div class="header-left">
+                <!-- ===== NUEVO ICONO DE ROBOT SVG ===== -->
+                <div class="robot-icon" title="Robot H·95 - 95% pensamiento humano">
+                    <svg class="robot-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Cuerpo -->
+                        <rect x="16" y="28" width="32" height="28" rx="4" fill="url(#bodyGrad)" stroke="#4a6aff"
+                            stroke-width="1.5" />
+
+                        <!-- Pantalla/cara -->
+                        <rect x="20" y="32" width="24" height="14" rx="3" fill="#0c1220" stroke="#2f3b57"
+                            stroke-width="1" />
+
+                        <!-- Líneas de la pantalla (efecto HUD) -->
+                        <line x1="22" y1="36" x2="42" y2="36" stroke="#3b5bdb" stroke-width="0.5" opacity="0.6" />
+                        <line x1="22" y1="39" x2="38" y2="39" stroke="#3b5bdb" stroke-width="0.5" opacity="0.4" />
+                        <line x1="22" y1="42" x2="40" y2="42" stroke="#3b5bdb" stroke-width="0.5" opacity="0.5" />
+
+                        <!-- Luz de la pantalla -->
+                        <rect x="20" y="32" width="24" height="14" rx="3" fill="url(#screenGlow)" opacity="0.3"
+                            class="screen-glow" />
+
+                        <!-- Ojos -->
+                        <circle cx="27" cy="39" r="3" fill="#00d4b0" class="eye-left" opacity="0.9" />
+                        <circle cx="37" cy="39" r="3" fill="#00d4b0" class="eye-right" opacity="0.9" />
+                        <circle cx="27" cy="39" r="1.5" fill="#6dffd0" opacity="0.6" />
+                        <circle cx="37" cy="39" r="1.5" fill="#6dffd0" opacity="0.6" />
+
+                        <!-- Antena -->
+                        <line x1="32" y1="28" x2="32" y2="18" stroke="#4a6aff" stroke-width="1.5" />
+                        <circle cx="32" cy="17" r="3.5" fill="#0c1220" stroke="#4a6aff" stroke-width="1" />
+                        <circle cx="32" cy="17" r="2" fill="#6d8cff" class="antenna-ball" />
+
+                        <!-- Orejas / sensores laterales -->
+                        <rect x="12" y="34" width="4" height="10" rx="2" fill="#1a2340" stroke="#4a6aff"
+                            stroke-width="1" opacity="0.7" />
+                        <rect x="48" y="34" width="4" height="10" rx="2" fill="#1a2340" stroke="#4a6aff"
+                            stroke-width="1" opacity="0.7" />
+
+                        <!-- Luces de los sensores -->
+                        <circle cx="14" cy="39" r="1.5" fill="#ff6b6b" opacity="0.6">
+                            <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2s" repeatCount="indefinite" />
+                        </circle>
+                        <circle cx="50" cy="39" r="1.5" fill="#ff6b6b" opacity="0.6">
+                            <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2s" repeatCount="indefinite"
+                                begin="0.5s" />
+                        </circle>
+
+                        <!-- Brazos -->
+                        <rect x="8" y="42" width="8" height="16" rx="3" fill="url(#armGrad)" stroke="#4a6aff"
+                            stroke-width="1" />
+                        <rect x="48" y="42" width="8" height="16" rx="3" fill="url(#armGrad)" stroke="#4a6aff"
+                            stroke-width="1" />
+
+                        <!-- Manos (pinzas) -->
+                        <circle cx="12" cy="60" r="3.5" fill="#0f1528" stroke="#4a6aff" stroke-width="1" />
+                        <circle cx="52" cy="60" r="3.5" fill="#0f1528" stroke="#4a6aff" stroke-width="1" />
+
+                        <!-- Detalles decorativos -->
+                        <circle cx="24" cy="30" r="1" fill="#4a6aff" opacity="0.4" />
+                        <circle cx="40" cy="30" r="1" fill="#4a6aff" opacity="0.4" />
+
+                        <!-- Gradientes -->
+                        <defs>
+                            <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#1a2a4a;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#0f1a33;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#0a1228;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="armGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#1a2340;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#0f1528;stop-opacity:1" />
+                            </linearGradient>
+                            <radialGradient id="screenGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" style="stop-color:#6d8cff;stop-opacity:0.6" />
+                                <stop offset="100%" style="stop-color:#6d8cff;stop-opacity:0" />
+                            </radialGradient>
+                        </defs>
+                    </svg>
+                    <span class="badge">H·95</span>
+                </div>
+                <!-- ===== FIN NUEVO ICONO ===== -->
+
+                <div class="title-group">
+                    <h1>
+                        Análisis Definitivo <small>95%</small>
+                        <span style="font-weight:300;font-size:0.8rem;color:#859ed0;">· regresión + predicción</span>
+                    </h1>
+                    <div class="subhead">carga · analiza · predice · exporta</div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle">🌓 Modo</button>
+                <button class="btn btn-secondary btn-sm" id="exportReportBtn">📄 Reporte</button>
+            </div>
+        </div>
+
+        <!-- Panel principal -->
+        <div class="grid-2col">
+            <div class="input-area">
+                <div class="file-upload" id="fileDropArea">
+                    <label for="fileInput">
+                        <span>📁</span>
+                        <span style="font-weight: 400;">Arrastra o selecciona archivo</span>
+                        <span style="font-size:0.65rem; opacity:0.7;">.csv, .txt, .json, .xlsx</span>
+                        <input type="file" id="fileInput" accept=".csv,.txt,.json,.log,.dat,.tsv,.xlsx">
+                    </label>
+                    <div id="fileInfoDisplay" class="file-info">📎 ningún archivo cargado</div>
+                    <div id="statusMessage" class="status-message" style="display:none;"></div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" id="analyzeBtn">🔍 Analizar</button>
+                    <button class="btn btn-success" id="sampleDataBtn">📊 Muestra</button>
+                    <button class="btn btn-warning" id="detectOutliersBtn">🎯 Outliers</button>
+                    <button class="btn btn-danger" id="predictBtn">📈 Predecir</button>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-secondary" id="resetBtn">⟲ Reiniciar</button>
+                </div>
+
+                <div style="margin-top: 10px;">
+                    <div
+                        style="display:flex; justify-content:space-between; color:var(--text-muted); font-size:0.7rem;">
+                        <span>🧠 Confianza humana</span>
+                        <span id="humanConfidenceDisplay">95%</span>
+                    </div>
+                    <div class="confidence-bar">
+                        <div class="fill" id="confidenceFill"></div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top:10px;">
+                    <h3>📊 Comparar datasets</h3>
+                    <div class="btn-group">
+                        <button class="btn btn-secondary btn-sm" id="compareBtn">➕ Añadir comparación</button>
+                        <button class="btn btn-secondary btn-sm" id="clearCompareBtn">🗑️ Limpiar</button>
+                    </div>
+                    <div id="compareList" style="color:var(--text-secondary); font-size:0.75rem; min-height:30px;">
+                        <span style="color:var(--text-muted);">Sin datasets para comparar</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Estadísticas -->
+            <div class="card">
+                <h3>📈 estado del robot <span class="badge-count" id="dataCountBadge">0 datos</span></h3>
+                <div class="stat-item"><span class="label">📦 datos procesados</span><span class="value"
+                        id="dataCount">0</span></div>
+                <div class="stat-item"><span class="label">⚡ promedio (μ)</span><span class="value"
+                        id="meanValue">—</span></div>
+                <div class="stat-item"><span class="label">🌀 mediana</span><span class="value"
+                        id="medianValue">—</span></div>
+                <div class="stat-item"><span class="label">📉 desviación (σ)</span><span class="value"
+                        id="stdValue">—</span></div>
+                <div class="stat-item"><span class="label">📊 varianza</span><span class="value"
+                        id="varianceValue">—</span></div>
+                <div class="stat-item"><span class="label">📌 rango</span><span class="value" id="rangeValue">—</span>
+                </div>
+                <div class="stat-item"><span class="label">📈 asimetría</span><span class="value"
+                        id="skewnessValue">—</span></div>
+                <div class="stat-item"><span class="label">📊 curtosis</span><span class="value"
+                        id="kurtosisValue">—</span></div>
+                <div class="stat-item"><span class="label">🎯 outliers</span><span class="value"
+                        id="outlierCount">0</span></div>
+            </div>
+        </div>
+
+        <!-- Gráficos y análisis -->
+        <div class="grid-3col">
+            <div class="card">
+                <h3>📊 distribución</h3>
+                <div class="chart-container">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+            <div class="card">
+                <h3>📈 regresión lineal</h3>
+                <div class="chart-container chart-container-large">
+                    <canvas id="regressionChart"></canvas>
+                </div>
+                <div id="regressionInfo" class="regression-info">
+                    <span style="color:var(--text-muted);">Predicción: sin datos</span>
+                </div>
+            </div>
+            <div class="card">
+                <h3>📋 tabla de frecuencia</h3>
+                <div class="scrollable-table">
+                    <table class="freq-table" id="freqTable">
+                        <thead>
+                            <tr>
+                                <th>Intervalo</th>
+                                <th>Frecuencia</th>
+                                <th>%</th>
+                            </tr>
+                        </thead>
+                        <tbody id="freqBody">
+                            <tr>
+                                <td colspan="3" style="text-align:center; color:#5f7aad;">Sin datos</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Valores extremos y comparación -->
+        <div class="grid-2col">
+            <div class="card">
+                <h3>📌 valores extremos</h3>
+                <div id="extremeValues" style="color:var(--text-secondary); font-size:0.8rem; min-height:80px;">
+                    <span style="color:var(--text-muted);">Sin datos para mostrar</span>
+                </div>
+            </div>
+            <div class="card">
+                <h3>🎯 análisis de clusters</h3>
+                <div id="clusterInfo" style="color:var(--text-secondary); font-size:0.8rem; min-height:80px;">
+                    <span style="color:var(--text-muted);">Agrupando datos en clusters...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pensamiento -->
+        <div class="thought-container">
+            <div class="thought-label">
+                <span class="pulse"></span>
+                <span>Pensamiento activo · análisis cognitivo</span>
+            </div>
+            <div id="thoughtOutput" class="thought-text">
+                <span style="color:#5f7aad;">🤖 Esperando datos... carga un archivo o usa "Cargar muestra".</span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="copy">
+                <span>© 2026 | Creado por Profesor Bill Papas</span>
+                <span>© 2026 | Todos los Derechos Reservados</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== CÓDIGO JAVASCRIPT COMPLETO =====
+        (function () {
+            "use strict";
+
+            // DOM refs
+            const fileInput = document.getElementById('fileInput');
+            const fileInfoDisplay = document.getElementById('fileInfoDisplay');
+            const statusMessage = document.getElementById('statusMessage');
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const sampleDataBtn = document.getElementById('sampleDataBtn');
+            const detectOutliersBtn = document.getElementById('detectOutliersBtn');
+            const predictBtn = document.getElementById('predictBtn');
+            const exportReportBtn = document.getElementById('exportReportBtn');
+            const themeToggle = document.getElementById('themeToggle');
+            const compareBtn = document.getElementById('compareBtn');
+            const clearCompareBtn = document.getElementById('clearCompareBtn');
+            const thoughtOutput = document.getElementById('thoughtOutput');
+            const humanConfidenceDisplay = document.getElementById('humanConfidenceDisplay');
+
+            const dataCount = document.getElementById('dataCount');
+            const dataCountBadge = document.getElementById('dataCountBadge');
+            const meanValue = document.getElementById('meanValue');
+            const medianValue = document.getElementById('medianValue');
+            const stdValue = document.getElementById('stdValue');
+            const varianceValue = document.getElementById('varianceValue');
+            const rangeValue = document.getElementById('rangeValue');
+            const skewnessValue = document.getElementById('skewnessValue');
+            const kurtosisValue = document.getElementById('kurtosisValue');
+            const outlierCount = document.getElementById('outlierCount');
+
+            const barChartCanvas = document.getElementById('barChart');
+            const regressionChartCanvas = document.getElementById('regressionChart');
+            const freqBody = document.getElementById('freqBody');
+            const extremeValues = document.getElementById('extremeValues');
+            const regressionInfo = document.getElementById('regressionInfo');
+            const clusterInfo = document.getElementById('clusterInfo');
+            const compareList = document.getElementById('compareList');
+
+            let currentData = [];
+            let currentRawText = '';
+            let fileLoaded = false;
+            let outliers = [];
+            let compareDatasets = [];
+            let regressionResult = null;
+            let isLightMode = false;
+
+            function showStatus(msg, isError = false) {
+                statusMessage.style.display = 'block';
+                statusMessage.textContent = msg;
+                statusMessage.style.color = isError ? '#ff6b6b' : '#ffb347';
+                setTimeout(() => {
+                    statusMessage.style.display = 'none';
+                }, 4000);
+            }
+
+            function computeStats(arr) {
+                if (!arr || arr.length === 0) return null;
+                const sorted = [...arr].sort((a, b) => a - b);
+                const n = sorted.length;
+                const sum = sorted.reduce((s, v) => s + v, 0);
+                const mean = sum / n;
+
+                let median;
+                if (n % 2 === 0) median = (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+                else median = sorted[Math.floor(n / 2)];
+
+                const variance = sorted.reduce((s, v) => s + (v - mean) ** 2, 0) / n;
+                const std = Math.sqrt(variance);
+                const range = sorted[n - 1] - sorted[0];
+
+                let skewness = 0;
+                if (std > 0) {
+                    skewness = sorted.reduce((s, v) => s + ((v - mean) / std) ** 3, 0) / n;
+                }
+
+                let kurtosis = 0;
+                if (std > 0) {
+                    kurtosis = sorted.reduce((s, v) => s + ((v - mean) / std) ** 4, 0) / n - 3;
+                }
+
+                const q1 = sorted[Math.floor(n * 0.25)];
+                const q3 = sorted[Math.floor(n * 0.75)];
+                const iqr = q3 - q1;
+                const lowerBound = q1 - 1.5 * iqr;
+                const upperBound = q3 + 1.5 * iqr;
+
+                const outliersList = sorted.filter(v => v < lowerBound || v > upperBound);
+
+                return {
+                    mean, median, std, variance, range,
+                    max: sorted[n - 1],
+                    min: sorted[0],
+                    count: n,
+                    sum,
+                    skewness,
+                    kurtosis,
+                    sorted,
+                    q1, q3, iqr,
+                    lowerBound, upperBound,
+                    outliers: outliersList
+                };
+            }
+
+            function linearRegression(data) {
+                if (!data || data.length < 2) return null;
+                const n = data.length;
+                const indices = data.map((_, i) => i);
+                const sumX = indices.reduce((s, v) => s + v, 0);
+                const sumY = data.reduce((s, v) => s + v, 0);
+                const sumXY = indices.reduce((s, x, i) => s + x * data[i], 0);
+                const sumX2 = indices.reduce((s, x) => s + x * x, 0);
+
+                const slope = (n * sumXY - sumX * sumY) / (n * sumX2 - sumX * sumX);
+                const intercept = (sumY - slope * sumX) / n;
+
+                const meanY = sumY / n;
+                const ssTot = data.reduce((s, y) => s + (y - meanY) ** 2, 0);
+                const ssRes = data.reduce((s, y, i) => s + (y - (slope * i + intercept)) ** 2, 0);
+                const r2 = 1 - (ssRes / ssTot);
+
+                const nextPred = slope * n + intercept;
+
+                return { slope, intercept, r2, nextPred, formula: `y = ${slope.toFixed(4)}x + ${intercept.toFixed(4)}` };
+            }
+
+            function simpleClustering(data) {
+                if (!data || data.length < 2) return null;
+                const sorted = [...data].sort((a, b) => a - b);
+                const n = sorted.length;
+                const mid = Math.floor(n / 2);
+                const cluster1 = sorted.slice(0, mid);
+                const cluster2 = sorted.slice(mid);
+
+                const mean1 = cluster1.reduce((s, v) => s + v, 0) / cluster1.length;
+                const mean2 = cluster2.reduce((s, v) => s + v, 0) / cluster2.length;
+
+                return {
+                    clusters: [
+                        { size: cluster1.length, mean: mean1, min: cluster1[0], max: cluster1[cluster1.length - 1] },
+                        { size: cluster2.length, mean: mean2, min: cluster2[0], max: cluster2[cluster2.length - 1] }
+                    ],
+                    centroids: [mean1, mean2]
+                };
+            }
+
+            function updateStatsUI(dataArray) {
+                if (!dataArray || dataArray.length === 0) {
+                    dataCount.textContent = '0';
+                    dataCountBadge.textContent = '0 datos';
+                    meanValue.textContent = '—';
+                    medianValue.textContent = '—';
+                    stdValue.textContent = '—';
+                    varianceValue.textContent = '—';
+                    rangeValue.textContent = '—';
+                    skewnessValue.textContent = '—';
+                    kurtosisValue.textContent = '—';
+                    outlierCount.textContent = '0';
+                    outliers = [];
+                    return;
+                }
+                const stats = computeStats(dataArray);
+                if (!stats) return;
+                dataCount.textContent = stats.count;
+                dataCountBadge.textContent = `${stats.count} datos`;
+                meanValue.textContent = stats.mean.toFixed(4);
+                medianValue.textContent = stats.median.toFixed(4);
+                stdValue.textContent = stats.std.toFixed(4);
+                varianceValue.textContent = stats.variance.toFixed(4);
+                rangeValue.textContent = stats.range.toFixed(4);
+                skewnessValue.textContent = stats.skewness.toFixed(4);
+                kurtosisValue.textContent = stats.kurtosis.toFixed(4);
+                outliers = stats.outliers || [];
+                outlierCount.textContent = outliers.length;
+                humanConfidenceDisplay.textContent = '95%';
+
+                drawChart(dataArray, stats);
+                updateFreqTable(dataArray, stats);
+                updateExtremeValues(stats);
+                runRegression(dataArray);
+                runClustering(dataArray);
+            }
+
+            function drawChart(dataArray, stats) {
+                if (!dataArray || dataArray.length === 0) {
+                    const ctx = barChartCanvas.getContext('2d');
+                    ctx.clearRect(0, 0, barChartCanvas.width, barChartCanvas.height);
+                    return;
+                }
+
+                if (!stats) stats = computeStats(dataArray);
+                if (!stats) return;
+
+                const canvas = barChartCanvas;
+                const ctx = canvas.getContext('2d');
+
+                canvas.width = canvas.clientWidth * 2;
+                canvas.height = canvas.clientHeight * 2;
+                ctx.scale(2, 2);
+
+                const w = canvas.clientWidth;
+                const h = canvas.clientHeight;
+
+                ctx.clearRect(0, 0, w, h);
+
+                const min = stats.min;
+                const max = stats.max;
+                const range = max - min;
+                const numBins = Math.min(10, Math.max(5, Math.floor(Math.sqrt(dataArray.length))));
+                const binWidth = range / numBins;
+
+                const bins = new Array(numBins).fill(0);
+                dataArray.forEach(val => {
+                    let idx = Math.floor((val - min) / binWidth);
+                    if (idx >= numBins) idx = numBins - 1;
+                    if (idx < 0) idx = 0;
+                    bins[idx]++;
+                });
+
+                const maxFreq = Math.max(...bins, 1);
+                const padding = { top: 14, bottom: 24, left: 28, right: 14 };
+                const chartW = w - padding.left - padding.right;
+                const chartH = h - padding.top - padding.bottom;
+                const barWidth = chartW / numBins * 0.7;
+                const gap = chartW / numBins * 0.3;
+
+                const gradient = ctx.createLinearGradient(0, padding.top, 0, h - padding.bottom);
+                gradient.addColorStop(0, '#6d8cff');
+                gradient.addColorStop(1, '#3b5bdb');
+
+                bins.forEach((freq, i) => {
+                    const x = padding.left + i * (chartW / numBins) + gap / 2;
+                    const barH = (freq / maxFreq) * chartH;
+                    const y = padding.top + chartH - barH;
+
+                    const isOutlierBin = outliers.some(v => v >= min + i * binWidth && v < min + (i + 1) * binWidth);
+                    ctx.fillStyle = isOutlierBin ? '#ff6b6b' : gradient;
+                    ctx.shadowColor = isOutlierBin ? '#ff6b6b55' : '#3b5bdb55';
+                    ctx.shadowBlur = 8;
+                    ctx.fillRect(x, y, barWidth, barH);
+                    ctx.shadowBlur = 0;
+
+                    ctx.strokeStyle = isOutlierBin ? '#ff6b6b' : '#5f7eff';
+                    ctx.lineWidth = 0.5;
+                    ctx.strokeRect(x, y, barWidth, barH);
+
+                    ctx.fillStyle = '#7f93c9';
+                    ctx.font = '6px Comfortaa, sans-serif';
+                    ctx.textAlign = 'center';
+                    const label = (min + i * binWidth + binWidth / 2).toFixed(1);
+                    ctx.fillText(label, x + barWidth / 2, h - padding.bottom + 10);
+                });
+
+                ctx.strokeStyle = '#2f3b57';
+                ctx.lineWidth = 0.5;
+                ctx.beginPath();
+                ctx.moveTo(padding.left, padding.top);
+                ctx.lineTo(padding.left, h - padding.bottom);
+                ctx.lineTo(w - padding.right, h - padding.bottom);
+                ctx.stroke();
+
+                ctx.fillStyle = '#7f93c9';
+                ctx.font = '6px Comfortaa, sans-serif';
+                ctx.textAlign = 'right';
+                ctx.fillText(maxFreq, padding.left - 4, padding.top + 4);
+                ctx.fillText('0', padding.left - 4, h - padding.bottom + 4);
+            }
+
+            function runRegression(dataArray) {
+                if (!dataArray || dataArray.length < 2) {
+                    regressionInfo.innerHTML = '<span style="color:var(--text-muted);">Se necesitan al menos 2 datos para regresión</span>';
+                    const ctx = regressionChartCanvas.getContext('2d');
+                    ctx.clearRect(0, 0, regressionChartCanvas.width, regressionChartCanvas.height);
+                    return;
+                }
+
+                const result = linearRegression(dataArray);
+                if (!result) return;
+                regressionResult = result;
+
+                regressionInfo.innerHTML = `
+                <div style="display:flex; flex-wrap:wrap; gap:6px 12px;">
+                    <span>📐 ${result.formula}</span>
+                    <span>📊 R² = ${result.r2.toFixed(4)}</span>
+                    <span>🔮 Predicción: ${result.nextPred.toFixed(4)}</span>
+                </div>
+            `;
+
+                const canvas = regressionChartCanvas;
+                const ctx = canvas.getContext('2d');
+
+                canvas.width = canvas.clientWidth * 2;
+                canvas.height = canvas.clientHeight * 2;
+                ctx.scale(2, 2);
+
+                const w = canvas.clientWidth;
+                const h = canvas.clientHeight;
+
+                ctx.clearRect(0, 0, w, h);
+
+                const padding = { top: 14, bottom: 24, left: 28, right: 14 };
+                const chartW = w - padding.left - padding.right;
+                const chartH = h - padding.top - padding.bottom;
+
+                const min = Math.min(0, ...dataArray);
+                const max = Math.max(...dataArray);
+                const range = max - min || 1;
+
+                dataArray.forEach((y, i) => {
+                    const x = padding.left + (i / (dataArray.length - 1 || 1)) * chartW;
+                    const yPos = padding.top + chartH - ((y - min) / range) * chartH;
+
+                    ctx.beginPath();
+                    ctx.arc(x, yPos, 3, 0, Math.PI * 2);
+                    ctx.fillStyle = '#6d8cff';
+                    ctx.fill();
+                    ctx.strokeStyle = '#3b5bdb';
+                    ctx.lineWidth = 0.5;
+                    ctx.stroke();
+                });
+
+                if (result.slope !== undefined) {
+                    const x0 = padding.left;
+                    const x1 = padding.left + chartW;
+                    const y0 = padding.top + chartH - ((result.slope * 0 + result.intercept - min) / range) * chartH;
+                    const y1 = padding.top + chartH - ((result.slope * (dataArray.length - 1) + result.intercept - min) / range) * chartH;
+
+                    ctx.beginPath();
+                    ctx.moveTo(x0, y0);
+                    ctx.lineTo(x1, y1);
+                    ctx.strokeStyle = '#ff6b6b';
+                    ctx.lineWidth = 2;
+                    ctx.setLineDash([6, 4]);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                }
+
+                ctx.strokeStyle = '#2f3b57';
+                ctx.lineWidth = 0.5;
+                ctx.beginPath();
+                ctx.moveTo(padding.left, padding.top);
+                ctx.lineTo(padding.left, h - padding.bottom);
+                ctx.lineTo(w - padding.right, h - padding.bottom);
+                ctx.stroke();
+            }
+
+            function runClustering(dataArray) {
+                if (!dataArray || dataArray.length < 2) {
+                    clusterInfo.innerHTML = '<span style="color:var(--text-muted);">Se necesitan más datos para clustering</span>';
+                    return;
+                }
+
+                const result = simpleClustering(dataArray);
+                if (!result) return;
+
+                clusterInfo.innerHTML = `
+                <div style="font-size:0.8rem;">
+                    <div style="margin-bottom:6px;">🔵 <strong>Cluster 1:</strong> ${result.clusters[0].size} elementos, media ${result.clusters[0].mean.toFixed(4)}</div>
+                    <div>🔴 <strong>Cluster 2:</strong> ${result.clusters[1].size} elementos, media ${result.clusters[1].mean.toFixed(4)}</div>
+                    <div style="margin-top:6px; color:var(--text-muted); font-size:0.7rem;">
+                        💡 Separación natural basada en cuartiles
+                    </div>
+                </div>
+            `;
+            }
+
+            function updateFreqTable(dataArray, stats) {
+                if (!dataArray || dataArray.length === 0) {
+                    freqBody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#5f7aad;">Sin datos</td></tr>';
+                    return;
+                }
+
+                if (!stats) stats = computeStats(dataArray);
+                if (!stats) return;
+
+                const min = stats.min;
+                const max = stats.max;
+                const range = max - min;
+                const numBins = Math.min(10, Math.max(5, Math.floor(Math.sqrt(dataArray.length))));
+                const binWidth = range / numBins;
+
+                const bins = new Array(numBins).fill(0);
+                dataArray.forEach(val => {
+                    let idx = Math.floor((val - min) / binWidth);
+                    if (idx >= numBins) idx = numBins - 1;
+                    if (idx < 0) idx = 0;
+                    bins[idx]++;
+                });
+
+                let html = '';
+                bins.forEach((freq, i) => {
+                    const low = (min + i * binWidth);
+                    const high = (min + (i + 1) * binWidth);
+                    const pct = ((freq / dataArray.length) * 100).toFixed(1);
+                    const isOutlierBin = outliers.some(v => v >= low && v < high);
+                    html += `<tr${isOutlierBin ? ' class="outlier-row"' : ''}>
+                    <td>${low.toFixed(2)} - ${high.toFixed(2)}</td>
+                    <td>${freq}</td>
+                    <td>${pct}%</td>
+                </tr>`;
+                });
+                freqBody.innerHTML = html;
+            }
+
+            function updateExtremeValues(stats) {
+                if (!stats || stats.count === 0) {
+                    extremeValues.innerHTML = '<span style="color:var(--text-muted);">Sin datos para mostrar</span>';
+                    return;
+                }
+
+                const top5 = stats.sorted.slice(-5).reverse();
+                const bottom5 = stats.sorted.slice(0, 5);
+
+                let html = '<div style="margin-bottom:6px;"><strong style="color:#ff6b6b;">🔺 Top 5 máximos:</strong><br>';
+                top5.forEach((v, i) => {
+                    const isOutlier = outliers.includes(v);
+                    html += `<span style="color:${isOutlier ? '#ff6b6b' : '#b3e6ff'};">${i + 1}. ${v.toFixed(4)}${isOutlier ? ' 🚨' : ''}</span><br>`;
+                });
+                html += '</div>';
+
+                html += '<div><strong style="color:#6d8cff;">🔻 Top 5 mínimos:</strong><br>';
+                bottom5.forEach((v, i) => {
+                    const isOutlier = outliers.includes(v);
+                    html += `<span style="color:${isOutlier ? '#ff6b6b' : '#b3e6ff'};">${i + 1}. ${v.toFixed(4)}${isOutlier ? ' 🚨' : ''}</span><br>`;
+                });
+                html += '</div>';
+
+                if (outliers.length > 0) {
+                    html += `<div style="margin-top:6px; color:#ff6b6b;">
+                    <strong>🎯 Outliers (${outliers.length}):</strong> 
+                    ${outliers.slice(0, 5).map(v => v.toFixed(4)).join(', ')}
+                    ${outliers.length > 5 ? `... y ${outliers.length - 5} más` : ''}
+                </div>`;
+                }
+
+                extremeValues.innerHTML = html;
+            }
+
+            function detectAndHighlightOutliers() {
+                if (!currentData || currentData.length === 0) {
+                    thoughtOutput.textContent = '⚠️ No hay datos para detectar outliers.';
+                    showStatus('No hay datos', true);
+                    return;
+                }
+                const stats = computeStats(currentData);
+                if (!stats) return;
+
+                const outlierList = stats.outliers || [];
+                if (outlierList.length === 0) {
+                    thoughtOutput.textContent = '✅ No se detectaron valores atípicos (outliers) en los datos.';
+                } else {
+                    thoughtOutput.textContent = `🎯 Detectados ${outlierList.length} outliers:\n${outlierList.map(v => v.toFixed(4)).join(', ')}\n\n💡 Estos valores se alejan significativamente del patrón general.`;
+                }
+                outlierCount.textContent = outlierList.length;
+                refreshApp(currentData, currentRawText);
+                showStatus(`✅ ${outlierList.length} outliers detectados`);
+            }
+
+            function runPrediction() {
+                if (!currentData || currentData.length < 2) {
+                    thoughtOutput.textContent = '⚠️ Se necesitan al menos 2 datos para hacer una predicción.';
+                    showStatus('Datos insuficientes', true);
+                    return;
+                }
+
+                const result = linearRegression(currentData);
+                if (!result) {
+                    thoughtOutput.textContent = '⚠️ No se pudo calcular la regresión.';
+                    return;
+                }
+
+                thoughtOutput.textContent = `📈 Predicción basada en regresión lineal:\n
+📐 Ecuación: ${result.formula}
+📊 Coeficiente R²: ${result.r2.toFixed(4)} (${(result.r2 * 100).toFixed(1)}% de precisión)
+🔮 Próximo valor estimado: ${result.nextPred.toFixed(4)}
+📌 Tendencia: ${result.slope > 0 ? '📈 Creciente' : result.slope < 0 ? '📉 Decreciente' : '➡️ Estable'}
+
+💡 Interpretación: ${result.r2 > 0.7 ? 'Fuerte relación lineal, buena predicción.' : result.r2 > 0.4 ? 'Relación moderada, predicción aceptable.' : 'Relación débil, predicción con cautela.'}`;
+
+                showStatus('✅ Predicción completada');
+            }
+
+            function generateThought(dataArray, rawText = '') {
+                if (!dataArray || dataArray.length === 0) {
+                    return '🤖 No hay datos para analizar. Carga un archivo o usa "Cargar muestra".';
+                }
+                const stats = computeStats(dataArray);
+                if (!stats) return '⚠️ Error en el análisis.';
+
+                const n = stats.count;
+                const mean = stats.mean;
+                const median = stats.median;
+                const std = stats.std;
+                const skew = stats.skewness;
+                const kurt = stats.kurtosis;
+                const outlierCount = stats.outliers ? stats.outliers.length : 0;
+
+                let sentiment = '';
+                if (std < 0.5 && n > 3) sentiment = '📊 Datos muy estables y predecibles.';
+                else if (std > 5) sentiment = '⚡ Alta variabilidad en los datos.';
+                else sentiment = '📈 Distribución equilibrada.';
+
+                let shape = '';
+                if (Math.abs(skew) < 0.5) shape = 'La distribución es bastante simétrica.';
+                else if (skew > 0.5) shape = 'Hay una cola hacia la derecha (asimetría positiva).';
+                else if (skew < -0.5) shape = 'Hay una cola hacia la izquierda (asimetría negativa).';
+
+                let tail = '';
+                if (kurt > 1) tail = 'Colas pesadas: hay valores extremos notables.';
+                else if (kurt < -1) tail = 'Colas ligeras: datos concentrados.';
+                else tail = 'Curtosis normal.';
+
+                let regInfo = '';
+                if (regressionResult) {
+                    regInfo = `\n📈 Regresión: ${regressionResult.formula} (R²=${regressionResult.r2.toFixed(4)})`;
+                }
+
+                const lines = [
+                    `📊 ${n} valores procesados. Media: ${mean.toFixed(4)} | Mediana: ${median.toFixed(4)}`,
+                    `📉 Desviación: ${std.toFixed(4)}`,
+                    `📈 Asimetría: ${skew.toFixed(4)} | Curtosis: ${kurt.toFixed(4)}`,
+                    `🧠 ${sentiment}`,
+                    `📐 ${shape}`,
+                    `🔍 ${tail}`,
+                    `🎯 Outliers detectados: ${outlierCount}${regInfo}`
+                ];
+
+                if (rawText && rawText.length > 10) {
+                    const preview = rawText.slice(0, 60).replace(/\n/g, ' ').trim();
+                    lines.push(`📄 Muestra: "${preview}..."`);
+                }
+
+                lines.push('✨ Los datos revelan un comportamiento coherente y medible.');
+                return lines.join('\n');
+            }
+
+            function refreshApp(dataArray, rawText = '') {
+                updateStatsUI(dataArray);
+                const thought = generateThought(dataArray, rawText);
+                thoughtOutput.textContent = thought;
+                humanConfidenceDisplay.textContent = '95%';
+                updateCompareList();
+            }
+
+            function extractNumbersFromText(text) {
+                if (!text) return [];
+                const matches = text.match(/-?\d+\.?\d*(?:[eE][+-]?\d+)?/g);
+                if (!matches) return [];
+                return matches.map(Number).filter(v => !isNaN(v) && isFinite(v));
+            }
+
+            function parseJSONContent(content) {
+                try {
+                    const data = JSON.parse(content);
+                    const numbers = [];
+                    function extractNumbers(obj) {
+                        if (typeof obj === 'number') {
+                            numbers.push(obj);
+                        } else if (Array.isArray(obj)) {
+                            obj.forEach(item => extractNumbers(item));
+                        } else if (typeof obj === 'object' && obj !== null) {
+                            Object.values(obj).forEach(value => extractNumbers(value));
+                        }
+                    }
+                    extractNumbers(data);
+                    return numbers;
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function loadFile(file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    try {
+                        const content = e.target.result;
+                        currentRawText = content;
+                        let numbers = [];
+
+                        if (file.name.toLowerCase().endsWith('.json')) {
+                            const jsonNumbers = parseJSONContent(content);
+                            if (jsonNumbers && jsonNumbers.length > 0) {
+                                numbers = jsonNumbers;
+                            }
+                        }
+
+                        if (numbers.length === 0) {
+                            numbers = extractNumbersFromText(content);
+                        }
+
+                        if (numbers.length === 0) {
+                            thoughtOutput.textContent = '⚠️ No se encontraron números en el archivo.';
+                            currentData = [];
+                            updateStatsUI([]);
+                            fileLoaded = false;
+                            showStatus('No se encontraron números', true);
+                            return;
+                        }
+
+                        currentData = numbers;
+                        fileLoaded = true;
+                        refreshApp(currentData, currentRawText);
+                        fileInfoDisplay.textContent = `📎 ${file.name} (${numbers.length} números)`;
+                        showStatus(`✅ Cargado: ${numbers.length} números`);
+                    } catch (error) {
+                        thoughtOutput.textContent = `⚠️ Error: ${error.message}`;
+                        showStatus(`Error: ${error.message}`, true);
+                    }
+                };
+                reader.onerror = function () {
+                    thoughtOutput.textContent = '⚠️ Error al leer el archivo.';
+                    showStatus('Error al leer', true);
+                };
+                reader.readAsText(file);
+            }
+
+            function handleFileSelect(file) {
+                if (!file) return;
+                const validExts = ['csv', 'txt', 'json', 'log', 'dat', 'tsv', 'xlsx'];
+                const ext = file.name.split('.').pop().toLowerCase();
+
+                if (!validExts.includes(ext)) {
+                    thoughtOutput.textContent = `⚠️ Extensión .${ext} no soportada.`;
+                    showStatus(`.${ext} no soportado`, true);
+                    return;
+                }
+
+                if (file.size > 10 * 1024 * 1024) {
+                    thoughtOutput.textContent = '⚠️ Archivo demasiado grande (máx 10MB)';
+                    showStatus('Archivo demasiado grande', true);
+                    return;
+                }
+
+                loadFile(file);
+            }
+
+            function loadSampleData() {
+                const sample = [];
+                const baseValues = [12.5, 15.3, 14.8, 16.1, 13.7, 15.9, 14.2, 16.8, 15.5, 14.9,
+                    15.1, 14.5, 16.3, 13.9, 15.7, 14.3, 16.5, 15.2, 14.1, 16.9
+                ];
+                sample.push(...baseValues);
+
+                for (let i = 0; i < 40; i++) {
+                    let val = 15 + (Math.random() - 0.5) * 10;
+                    if (i % 7 === 0) val += (Math.random() - 0.5) * 8;
+                    sample.push(Math.round(val * 100) / 100);
+                }
+
+                sample.push(28.5, 3.2, 32.1, 2.8, 29.7, 1.5, 35.2);
+
+                currentData = sample;
+                currentRawText = 'Muestra generada: datos con variabilidad y outliers.';
+                fileLoaded = true;
+                fileInfoDisplay.textContent = '📊 muestra · dataset sintético';
+                refreshApp(currentData, currentRawText);
+                showStatus('✅ Muestra cargada');
+            }
+
+            function exportReport() {
+                if (!currentData || currentData.length === 0) {
+                    showStatus('No hay datos para generar reporte', true);
+                    return;
+                }
+                const stats = computeStats(currentData);
+                if (!stats) return;
+
+                let report = '=== REPORTE DE ANÁLISIS ===\n';
+                report += `Fecha: ${new Date().toLocaleString()}\n\n`;
+                report += `📊 DATOS:\n`;
+                report += `Total: ${stats.count}\n`;
+                report += `Media: ${stats.mean.toFixed(4)}\n`;
+                report += `Mediana: ${stats.median.toFixed(4)}\n`;
+                report += `Desviación: ${stats.std.toFixed(4)}\n`;
+                report += `Varianza: ${stats.variance.toFixed(4)}\n`;
+                report += `Rango: ${stats.range.toFixed(4)}\n`;
+                report += `Asimetría: ${stats.skewness.toFixed(4)}\n`;
+                report += `Curtosis: ${stats.kurtosis.toFixed(4)}\n`;
+                report += `Outliers: ${outliers.length}\n\n`;
+
+                if (regressionResult) {
+                    report += `📈 REGRESIÓN:\n`;
+                    report += `Ecuación: ${regressionResult.formula}\n`;
+                    report += `R²: ${regressionResult.r2.toFixed(4)}\n`;
+                    report += `Predicción: ${regressionResult.nextPred.toFixed(4)}\n\n`;
+                }
+
+                report += `🔢 DATOS ORDENADOS:\n`;
+                report += stats.sorted.map(v => v.toFixed(4)).join(', ');
+
+                const blob = new Blob([report], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `reporte_analisis_${new Date().toISOString().slice(0, 10)}.txt`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showStatus('✅ Reporte exportado');
+            }
+
+            function toggleTheme() {
+                isLightMode = !isLightMode;
+                document.body.classList.toggle('light-mode', isLightMode);
+                themeToggle.textContent = isLightMode ? '🌙 Oscuro' : '☀️ Claro';
+            }
+
+            function addComparison() {
+                if (!currentData || currentData.length === 0) {
+                    showStatus('No hay datos para comparar', true);
+                    return;
+                }
+                compareDatasets.push({
+                    data: [...currentData],
+                    name: `Dataset ${compareDatasets.length + 1}`,
+                    size: currentData.length,
+                    mean: computeStats(currentData)?.mean || 0
+                });
+                updateCompareList();
+                showStatus(`✅ Dataset ${compareDatasets.length} añadido para comparación`);
+            }
+
+            function updateCompareList() {
+                if (compareDatasets.length === 0) {
+                    compareList.innerHTML = '<span style="color:var(--text-muted);">Sin datasets para comparar</span>';
+                    return;
+                }
+
+                let html = '';
+                compareDatasets.forEach((ds, i) => {
+                    html += `<div style="display:flex; justify-content:space-between; padding:2px 0; border-bottom:1px solid rgba(31,40,64,0.3);">
+                    <span>📊 ${ds.name}</span>
+                    <span>${ds.size} datos · μ=${ds.mean.toFixed(2)}</span>
+                </div>`;
+                });
+
+                if (compareDatasets.length > 1) {
+                    const means = compareDatasets.map(d => d.mean);
+                    const maxMean = Math.max(...means);
+                    const minMean = Math.min(...means);
+                    html += `<div style="margin-top:6px; color:var(--text-muted); font-size:0.7rem;">
+                    📌 Diferencia máxima: ${(maxMean - minMean).toFixed(4)}
+                </div>`;
+                }
+
+                compareList.innerHTML = html;
+            }
+
+            function clearComparison() {
+                compareDatasets = [];
+                updateCompareList();
+                showStatus('✅ Comparaciones limpiadas');
+            }
+
+            function resetApp() {
+                currentData = [];
+                currentRawText = '';
+                fileLoaded = false;
+                outliers = [];
+                regressionResult = null;
+                fileInfoDisplay.textContent = '📎 ningún archivo cargado';
+                thoughtOutput.textContent = '🤖 Datos reiniciados. Carga un archivo o usa "Cargar muestra".';
+                updateStatsUI([]);
+                humanConfidenceDisplay.textContent = '95%';
+                fileInput.value = '';
+                statusMessage.style.display = 'none';
+                freqBody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#5f7aad;">Sin datos</td></tr>';
+                extremeValues.innerHTML = '<span style="color:var(--text-muted);">Sin datos para mostrar</span>';
+                regressionInfo.innerHTML = '<span style="color:var(--text-muted);">Predicción: sin datos</span>';
+                clusterInfo.innerHTML = '<span style="color:var(--text-muted);">Agrupando datos en clusters...</span>';
+                const ctx1 = barChartCanvas.getContext('2d');
+                ctx1.clearRect(0, 0, barChartCanvas.width, barChartCanvas.height);
+                const ctx2 = regressionChartCanvas.getContext('2d');
+                ctx2.clearRect(0, 0, regressionChartCanvas.width, regressionChartCanvas.height);
+            }
+
+            // Event Listeners
+            fileInput.addEventListener('change', function (e) {
+                if (this.files && this.files.length > 0) {
+                    handleFileSelect(this.files[0]);
+                }
+            });
+
+            const dropArea = document.getElementById('fileDropArea');
+            dropArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropArea.classList.add('dragover');
+            });
+            dropArea.addEventListener('dragleave', () => {
+                dropArea.classList.remove('dragover');
+            });
+            dropArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropArea.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    handleFileSelect(files[0]);
+                }
+            });
+
+            analyzeBtn.addEventListener('click', function () {
+                if (!currentData || currentData.length === 0) {
+                    thoughtOutput.textContent = '⚠️ No hay datos cargados.';
+                    showStatus('No hay datos', true);
+                    return;
+                }
+                refreshApp(currentData, currentRawText);
+                showStatus('✅ Análisis completado');
+            });
+
+            detectOutliersBtn.addEventListener('click', detectAndHighlightOutliers);
+            predictBtn.addEventListener('click', runPrediction);
+            exportReportBtn.addEventListener('click', exportReport);
+            resetBtn.addEventListener('click', resetApp);
+            sampleDataBtn.addEventListener('click', loadSampleData);
+            themeToggle.addEventListener('click', toggleTheme);
+            compareBtn.addEventListener('click', addComparison);
+            clearCompareBtn.addEventListener('click', clearComparison);
+
+            // Inicializar
+            resetApp();
+
+            setInterval(() => {
+                humanConfidenceDisplay.textContent = '95%';
+            }, 2000);
+
+        })();
+    </script>
+</body>
+
+</html>
